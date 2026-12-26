@@ -1,42 +1,62 @@
----
-layout: page
-description: ""
----
-
-{% for post in paginator.posts %}
-<div class="post-preview">
-    <a href="{{ post.url | prepend: site.baseurl }}">
-        <h2 class="post-title">
-            {{ post.title }}
-        </h2>
-        {% if post.subtitle %}
-        <h3 class="post-subtitle">
-            {{ post.subtitle }}
-        </h3>
-        {% endif %}
-        <div class="post-content-preview">
-            {{ post.content | strip_html | truncate:200 }}
-        </div>
-    </a>
-    <p class="post-meta">
-        Posted by {% if post.author %}{{ post.author }}{% else %}{{ site.title }}{% endif %} on {{ post.date | date: "%B %-d, %Y" }}
-    </p>
-</div>
-<hr>
-{% endfor %}
-
-<!-- Pager -->
-{% if paginator.total_pages > 1 %}
-<ul class="pager">
-    {% if paginator.previous_page %}
-    <li class="previous">
-        <a href="{{ paginator.previous_page_path | prepend: site.baseurl | replace: '//', '/' }}">&larr; Newer Posts</a>
-    </li>
-    {% endif %}
-    {% if paginator.next_page %}
-    <li class="next">
-        <a href="{{ paginator.next_page_path | prepend: site.baseurl | replace: '//', '/' }}">Older Posts &rarr;</a>
-    </li>
-    {% endif %}
-</ul>
-{% endif %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f1e9">
+  <meta name="description" content="A personal homepage about technology, the humanities, and ideas in progress.">
+  <title>Hello · Personal Homepage</title>
+  <style>
+    :root{--paper:#f4f1e9;--ink:#202b27;--muted:#68736c;--line:#d7d7cb;--green:#315e4c;--orange:#c76b43;--card:#faf9f4}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 ui-sans-serif,system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+    a{color:inherit;text-decoration:none}a:hover{color:var(--green)}.wrap{width:min(1080px,calc(100% - 48px));margin:auto}
+    header{height:42px}
+    main{padding:72px 0 96px}.hero{display:grid;grid-template-columns:1.45fr .55fr;gap:48px;align-items:center;padding-bottom:66px}h1{font:500 clamp(42px,7vw,76px)/1.1 ui-sans-serif,system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:-.045em;margin:22px 0}.intro{font-size:18px;max-width:590px;color:#48534d}.hero-photo-frame{position:relative;justify-self:end;width:min(100%,182px);aspect-ratio:5/6;overflow:hidden;border-radius:5px}.hero-photo{position:absolute;display:block;left:0;top:-25%;width:100%;height:125%;object-fit:cover;object-position:center}
+    .panel{padding:38px 0;border-top:1px solid var(--line)}
+    .section-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:23px}.section-head h2{font:500 30px ui-sans-serif,system-ui,sans-serif;margin:0}.section-head span{font:12px ui-monospace,monospace;color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{background:var(--card);border:1px solid var(--line);padding:23px 25px;min-height:160px}.card .num{font:11px ui-monospace,monospace;color:var(--orange)}.card h3{font-size:18px;font-weight:600;margin:15px 0 5px}.card p{font-size:14px;color:var(--muted);margin:0}.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:19px}.tags span{border:1px solid var(--line);padding:2px 9px;border-radius:99px;font-size:11px;color:var(--muted)}
+    .keywords{margin:0;color:#59645d;font-size:16px;line-height:2.2}.keywords span{white-space:nowrap}.keywords span+span::before{content:" · ";color:var(--orange);padding:0 7px}
+    .interest-group{margin-top:23px}.interest-group h3{font-size:14px;font-weight:600;margin:0 0 5px;color:var(--ink)}
+    .thoughts{display:grid;gap:0}.thought{display:grid;grid-template-columns:100px 1fr;gap:18px;padding:23px 0;border-top:1px solid var(--line)}.thought time{font:11px ui-monospace,monospace;color:var(--muted);padding-top:5px}.thought h3{margin:0 0 7px;font-size:17px;font-weight:550}.thought p{margin:0;color:#59645d;font-size:14px;max-width:690px}.empty{padding:30px 0;color:var(--muted)}
+    .raw-thoughts{margin:0;padding:22px 0;border-top:1px solid var(--line);font:14px/1.9 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:#39453e}.added-thought{padding:18px 0;margin:0;border-top:1px solid var(--line);font-size:15px;color:#48534d}
+    .about{max-width:700px}.about p{color:#59645d}.about .quote{font:italic 22px/1.6 ui-sans-serif,system-ui,sans-serif;color:var(--ink);border-left:2px solid var(--orange);padding-left:22px;margin:35px 0}.links{display:flex;gap:18px;margin-top:24px;font-size:13px}.links a{border-bottom:1px solid var(--line);padding-bottom:3px}
+    footer{border-top:1px solid var(--line);padding:22px 0 30px;color:var(--muted);font:11px ui-monospace,monospace;display:flex;justify-content:space-between}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @media(max-width:680px){.wrap{width:calc(100% - 36px)}header{height:20px}.hero{grid-template-columns:1fr;gap:24px;padding:42px 0 45px}h1{margin:16px 0}.intro{font-size:16px}.hero-photo-frame{justify-self:start;width:min(62%,182px)}.section-head h2{font-size:26px}main{padding-top:30px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+  <header class="wrap"></header>
+  <main class="wrap" id="top">
+    <section class="hero" aria-labelledby="title">
+      <div><h1 id="title">Hello.</h1><p class="intro">I’m Yuan Zhao. This is where I write down thoughts that are still taking shape.</p></div>
+      <div class="hero-photo-frame"><img class="hero-photo" src="me.jpg" alt="Portrait of Yuan Zhao" fetchpriority="high"></div>
+    </section>
+    <section class="panel" id="interests">
+      <div class="section-head"><h2>Interests</h2></div>
+      <div class="interest-group"><h3>Technology</h3><p class="keywords"><span>Vision &amp; spatial interaction</span><span>Machine learning &amp; vision models</span><span>Generative models</span><span>LLMs &amp; physical intelligence</span></p></div>
+      <div class="interest-group"><h3>Humanities</h3><p class="keywords"><span>Film &amp; media</span><span>Literature</span><span>Philosophy &amp; cultural thought</span><span>Cities &amp; culture</span></p></div>
+    </section>
+    <section class="panel" id="thoughts">
+      <div class="section-head"><h2>Thoughts</h2></div>
+      <div class="thoughts" id="thought-list" aria-live="polite"></div>
+    </section>
+  </main>
+  <footer class="wrap"><span>© 2026 tlzhaoyuan</span></footer>
+  <script>
+    const fallbackThoughtData={"thoughts":["\nrobotics\n* problem setup\nmap perception to action\n* difficulties\n** cross-body: unified interface?\n** data: \n* companies\ngoogle, openai, 宇树, world labs, skild, pi, figure\n\nXR\n* companies\nworld labs, meta rl, snap, niantic\n\n\nAI\nopenai, anthropic, google, XAI, SSI, meta SL, thinking machines\n\nself-driving\ntesla, waymo\n20261211\nwriting is out-of-core computation for human brain\n\nphysical ai\ndata\nproblems\n\n1. video models\n2. 3DGS\n3. graphics\n\nopen questions\n* what is left in LLM after RL? can we formulate it?\n不会新增知识、能力，但会强化有用路径，锐化采样分布\n* gaming, self-driving, robotics, gui agent\nproblem: map image stream to action(limited), 机器人包含灵巧手action space更大\ndata: cheap, easy to collect, hard, expensive to do (robotics)\nmodel:\nrl: \n* 人类文明的发展就是某种RSI\n* intelligence\n   predict, create, understand, plan and act\n* 内容早不再稀缺，稀缺的是注意力，而且越来越稀缺\n\n* 如何掌握一项技术\n1. what it can do?\n2. how it does it?\n3. what are the metrics to measure how well it does it\n4. how to improve it\n5. what’s the finality of it? bound by physics or resources\n\n* AI easy and cheap to generate solutions, difficult and expensive to verify, time-consuming to understand for human\n\n* verify tech demo\n  1. 可复现性\n  2. tele-operated?\n  3. 数据readiness\n* intelligence levels\n  1. system 0\n  2. system 1\n  3. system 2\n* tool use\n1. coding a new tool vs using existing tools\n\n物理学就是世界模型\n语言和视觉学习相互促进还是干扰\n大模型时代，深度学习依然是实验科学\nxr对比机器人，机器人市场空间远远更大？\n\n* reality view\nencoder driver/painter\n\n* 大脑 system 2/1\n通用大模型，规划 astra\n* 小脑 system 1/0\n动作模型，技术路线：vla(derived from vlm) wam(derived from video models)\n\n* world labs\natlas 空间重建，新视角生成\n可交互4D模型，无理解\n用途：机器人训练仿真环境\n\n* 宇树\n本体\n\ntesla\noptimus\n\n* models just want to learn no, models just want to cheat\n\n读东西主要是为了激发自己的想法\n现在的大模型还是只是工作在符号世界吗\n智力不值钱 努力也不值钱了\n\n人对新处境的适应能力\n学新东西很多精力都花费在在不同符号系统语言的转换上\n\n* 分析AI的一个角度：能力树，看AI覆盖了哪个分支，覆盖到多细的branch\n* AI模型使用经验：区分AI读的和人读的（人读的要短），区分AI不可读写、只读、读写（规矩要立好）","技术的边界也是问题的一部分。理解一种方法，不只要看它能做什么，也要看它在哪些条件下失效。","模型优化的目标，不一定等于人真正想要的结果。指标可以帮助我们比较，也可能让我们忽略目标本身。","工具改变的不只是做事的速度，也会改变我们把注意力放在哪里。"]};
+    const list=document.getElementById('thought-list');
+    function renderThoughts(data){
+      if(!Array.isArray(data.thoughts))throw new Error("Invalid thoughts data");
+      list.replaceChildren();
+      data.thoughts.forEach((text,index)=>{
+        const item=document.createElement(index===0?'pre':'p');
+        item.className=index===0?'raw-thoughts':'added-thought';
+        item.textContent=text;
+        list.append(item);
+      });
+    }
+    renderThoughts(fallbackThoughtData);
+    fetch('./thoughts.json').then(response=>{if(!response.ok)throw new Error('thoughts.json unavailable');return response.json()}).then(renderThoughts).catch(()=>renderThoughts(fallbackThoughtData));
+  </script>
+</body>
+</html>
