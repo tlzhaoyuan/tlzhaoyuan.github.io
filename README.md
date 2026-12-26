@@ -7,7 +7,7 @@
 在仓库根目录运行：
 
 ```sh
-python3 -m http.server 8000 --directory docs
+python3 -m http.server 8000
 ```
 
 然后打开 `http://localhost:8000`。由于思考内容从 JSON 加载，请使用本地服务器预览，不要直接双击 HTML。

@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light"><meta name="referrer" content="no-referrer">
+<title>AI 实验室观察清单 · Frontier Labs 与 Neo Labs</title>
+<style>*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--ink:#152b38;--green:#086c61;--muted:#516673;--line:#d9e3e2;--paper:#fbfcfa;--navy:#102f3a}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-size:15px;line-height:1.65;background:var(--paper);color:var(--ink);-webkit-text-size-adjust:100%}
+.wrap{width:min(1190px,92%);margin:auto}
+header{background:var(--navy);color:#fafcfb;border-bottom:4px solid #83d9bd;padding:26px 0 28px}
+.mast,.titlebar,.totals,.label,.info,.line,.chips,.result,.search,.sources{display:flex;align-items:center}
+.mast{font:500 12px ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.14em;gap:13px;color:#afd6d3}
+.mast strong{font-family:Arial,sans-serif;letter-spacing:.17em;color:#f8fdfb}
+time{margin-left:auto;color:#deeeeb;letter-spacing:.07em}
+.sep{width:22px;height:1px;background:#549d90}.glyph{display:flex;gap:3px;align-items:flex-end;transform:skew(-18deg);margin-left:4px}
+.glyph i{height:9px;width:4px;background:#8ce7c7}.glyph i:nth-child(2){height:18px}.glyph i:nth-child(3){height:14px}
+.titlebar{justify-content:space-between;gap:26px;margin:28px 0 12px}
+h1,h2,h3,h4,p{margin:0}h1{font-size:clamp(32px,4.1vw,49px);line-height:1.22;font-weight:730;letter-spacing:-.026em}
+.en{font:normal 19px/1.4 Georgia,serif;margin-top:6px;color:#a7e1d3;letter-spacing:.018em}
+.totals{gap:34px;text-align:right;font-size:13px;color:#bdd3d7}
+.totals b{color:white;display:block;font:500 36px/1.2 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:-.055em}
+.lead{color:#e0edeb;font-size:15px;max-width:880px}
+.points{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;border-top:1px solid #34505b;margin-top:22px;padding-top:18px}
+.points>div{display:flex;gap:12px}.points span{color:#8ee4c5;line-height:1.7;font-family:ui-monospace,Consolas,monospace}.points p{color:#c9dcdc;font-size:13.5px;margin-top:4px;line-height:1.68}
+.scriptless{font-size:14px;color:var(--muted)}
+details{margin:19px 0 20px}summary{color:var(--green);cursor:pointer;font-size:14px;font-weight:600;width:fit-content}
+.def{font-size:14px;color:var(--muted);max-width:1000px;padding:8px 0}.def p+p{margin-top:7px}
+button,input,select{font:inherit;color:inherit;min-width:0}button,select{cursor:pointer;background:white}button{border:none}
+input:focus,select:focus,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #39a78c;outline-offset:3px}
+.line{display:grid;grid-template-columns:1fr 230px 154px;gap:10px;font-size:14px}
+.search,select,.export{border:1px solid #c5d5d6;border-radius:7px;background:#fff;height:44px;padding:0 13px}
+.search{gap:8px}.search svg{width:19px;height:19px;fill:none;stroke:#527675;stroke-width:1.8;flex-shrink:0}
+.search:focus-within{border-color:var(--green)}.search input{padding:0;flex:1;width:100%;height:90%;border:none;outline:none;font-size:16px}
+.search input::placeholder{font-size:14px;color:#657b84}select{width:100%}.export{color:var(--green);font-weight:600}
+.chips{flex-wrap:wrap;gap:8px;margin:14px 0 12px}.chips button{border-radius:18px;font-size:13.5px;background:#eaf0ef;color:#31515b;padding:6px 14px;min-height:34px}
+.chips button[aria-pressed=true]{background:var(--green);color:#fff}
+.chips button:hover,.export:hover{box-shadow:0 0 0 1px var(--green) inset}
+.result{justify-content:space-between;color:var(--muted);font-size:13px}
+#reset{padding:4px 0 4px 10px;color:var(--green);background:none}#reset:disabled{color:#75888b;cursor:default}
+#empty{text-align:center;padding:46px 0 24px;color:var(--muted)}#csv:disabled{opacity:.45;cursor:default}
+.topic{margin-top:30px;border-top:2px solid #284e58}
+.topic:first-child{margin-top:15px}.label{gap:12px;margin-top:17px}
+h2{font-size:22px;line-height:1.35;letter-spacing:-.012em}
+.gn{font:600 17px/1.4 ui-monospace,Consolas,monospace;color:var(--green)}.qt{margin-left:auto;color:#56727a;font-size:13px;flex-shrink:0}
+.guidance{font-size:14px;color:var(--muted);padding:8px 0 16px}
+article{border-top:1px solid var(--line);padding:21px 0;display:grid;grid-template-columns:24fr 44fr 32fr;gap:26px;align-items:start;break-inside:avoid}
+article>div{min-width:0;overflow-wrap:anywhere}
+h3{font-size:19px;line-height:1.36;letter-spacing:-.022em;margin:7px 0 5px}
+.person{font-size:13px;color:#546975;line-height:1.55}
+.info{font-size:12px;line-height:1.5;gap:7px;color:#596c7c;flex-wrap:wrap}
+.priority{border-radius:3px;color:#155749;background:#d9f1e7;font-size:11px;letter-spacing:.02em;padding:2px 6px}
+.stage{display:flex;align-items:center;gap:6px;font-weight:500}.stage:before{content:'';height:10px;width:1px;background:#cad6d8}.stage.W,.stage.C{color:#026252}.stage.V{color:#97551c}.stage.P{color:#265786}
+h4{font-size:15.5px;line-height:1.5;margin-bottom:5px;color:#203e4d}
+article p{font-size:14.5px;color:#304654;line-height:1.75}
+.sources{flex-wrap:wrap;gap:5px 17px;margin-top:9px}
+a{color:var(--green);text-decoration-color:#93bcb4;text-underline-offset:3px;font-size:13px;font-weight:550}
+a span{display:inline-block;font:13px Arial,sans-serif;margin-left:3px}a:hover{text-decoration-thickness:2px}
+.metric{border-left:2px solid #bbd9d3;padding:0 5px 0 16px}
+.small{display:block;color:#407067;font-size:12px;font-weight:600;letter-spacing:.04em;margin:0 0 5px}
+footer{border-top:2px solid #254f58;margin:30px 0 10px;padding:24px 0;color:var(--muted)}footer h2{font-size:17px;color:var(--ink)}footer p{font-size:14px;max-width:920px;margin:9px 0 12px}.back{margin-top:24px;display:inline-block}
+@media(max-width:920px){.points{gap:16px}.points>div{gap:7px}article{grid-template-columns:25fr 42fr 33fr;gap:17px}.metric{padding-left:12px}.line{grid-template-columns:1fr 201px 149px}.info{gap:5px}h3{font-size:17px}}
+@media(max-width:740px){
+.wrap{width:90%}header{padding:21px 0 20px}.mast{font-size:10px;gap:8px;letter-spacing:.08em}.sep{width:12px}
+.titlebar{align-items:flex-start;flex-direction:column;gap:10px;margin:22px 0 10px}
+.en{font-size:17px;margin-top:5px}.lead{font-size:14px}.totals{gap:18px;font-size:12px}
+.totals>div{display:flex;align-items:baseline;gap:5px}.totals b{font-size:18px;color:#9fe7cb}
+.points{display:none}details{margin:14px 0}.line{grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.search{grid-column:span 2}.export,select{padding:0 10px;height:40px;font-size:13px}.chips{gap:6px;margin:11px 0 9px}.chips button{padding:6px 11px;font-size:13px}
+h2{font-size:19px}.label{gap:8px}.guidance{padding-bottom:12px}.topic{margin-top:22px}.topic:first-child{margin-top:10px}
+article{grid-template-columns:1fr;gap:12px;padding:19px 0}.info{gap:8px}
+h3{font-size:21px;margin:6px 0 0}.person{margin-top:4px}
+h4{font-size:15.5px}article p{font-size:15px}.metric{padding:8px 12px 9px;border-left:2px solid #7ebab0;background:#edf4f1}
+.metric p{font-size:14px}.small{margin-bottom:2px}.sources{margin-top:7px}a{font-size:14px}
+}
+@media(max-width:365px){.mast{font-size:9px}.totals{gap:11px}.totals b{font-size:16px}.wrap{width:91%}.chips button{padding:5px 9px}h1{font-size:29px}}
+@media print{header{background:white;color:#123;padding:0;border:none}.points,.tools,.back,details,.glyph,.sep{display:none!important}.lead,.mast,time,.en,.totals,.totals b{color:#234}.titlebar{margin:10px 0}h1{font-size:25px}.wrap{width:100%}body{background:white}article{padding:10px 0;grid-template-columns:24fr 44fr 32fr;gap:14px;break-inside:avoid}article p,h4,.lead,.guidance{font-size:11px}.person,.sources a,.info,.small{font-size:10px}h3{font-size:14px}h2{font-size:16px}.label,.guidance{break-after:avoid}.metric{padding-left:10px}.topic{margin-top:16px}footer{break-inside:avoid}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head>
+<body>
+<div id="top"></div>
+<header>
+<div class="wrap">
+<div class="mast"><span class="glyph" aria-hidden="true"><i></i><i></i><i></i></span><strong>AI LABS</strong><span class="sep" aria-hidden="true"></span>RESEARCH GUIDE<time datetime="2026-12-27">2026.12.27</time></div>
+<div class="titlebar"><div><h1>AI 实验室观察清单</h1><div class="en">Frontier Labs &amp; Neo Labs</div></div>
+<div class="totals"><div><b>64</b>研究团队</div><div><b>9</b>技术方向</div><div><b>12</b>优先关注</div></div></div>
+<p class="lead">用通用模型衡量当前能力，用新实验室跟踪下一步可能的突破。每个团队选一项代表工作，再给出一个可以检验进展的问题。</p>
+<div class="points">
+<div><span>01</span><div><strong>通用能力</strong><p>看 DeepMind、OpenAI 和 Anthropic 的任务边界，用 DeepSeek、Qwen 检验部署代价。</p></div></div>
+<div><span>02</span><div><strong>学习与交互</strong><p>从 Thinking Machines 的实时交互，到 Recursive 的自动实验与 Periodic 的实物反馈。</p></div></div>
+<div><span>03</span><div><strong>空间与行动</strong><p>对照 World Labs 与 AMI 的场景表示，再看 Physical Intelligence 与 Generalist 的真机迁移。</p></div></div>
+</div>
+</div></header>
+<main class="wrap">
+<details id="intro"><summary>如何理解分类与证据</summary><div class="def">
+<p><b>Frontier</b> 描述能力所处的位置。这里以有公开评测的通用模型为参照，技术路线的代表性和可复核性决定阅读优先级。通用模型组也包含追赶者。</p>
+<p><b>Neo Lab</b> 是对研究驱动型新公司的常用称呼，和前沿能力可以重叠。这里按主要观察理由归为通用模型、Neo Lab 或专项团队，已并入 AMD 的 World Labs 单列。公司内部实验室也按团队计数。</p>
+<p><b>公开材料</b> 只标出本条选取的代表项目。开放权重、公开代码、产品与 API、研究披露、研究目标分别说明能拿到什么。权重发布不代表开放训练数据或完整流程。部分项目需要申请或付费，路线声明不证明技术可行。</p>
+<p><b>读法</b> 研究介绍以原始资料为准，效果主要来自团队自报。分组、优先级和观察问题属于编辑判断。人名为部分创始成员，未列出完整团队或当前职务。此清单按文首日期整理，代表项目并非完整版本历史。</p>
+</div></details>
+<noscript><p class="scriptless">完整清单可直接阅读。请用支持 JavaScript 的浏览器打开本文件以使用搜索、筛选和 CSV 导出。</p><nav class="sources" aria-label="目录"><a href="#topic-1">通用模型与智能体</a><a href="#topic-2">开放权重与推理效率</a><a href="#topic-3">实时交互与强化学习</a><a href="#topic-4">自动化研究与工程优化</a><a href="#topic-5">学习机制与模型架构</a><a href="#topic-6">世界模型与空间智能</a><a href="#topic-7">实时音视频与生成模型</a><a href="#topic-8">具身智能与机器人</a><a href="#topic-9">科学发现与形式化验证</a></nav></noscript>
+<div class="tools" hidden>
+<div class="line">
+<label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg><input type="search" id="q" aria-label="搜索公司、人名、模型、研究问题" placeholder="搜索公司、人名、模型或关键词" autocomplete="off"></label>
+<select id="subject" aria-label="选择技术方向"><option value="">全部技术方向</option><option value="1">通用模型与智能体</option><option value="2">开放权重与推理效率</option><option value="3">实时交互与强化学习</option><option value="4">自动化研究与工程优化</option><option value="5">学习机制与模型架构</option><option value="6">世界模型与空间智能</option><option value="7">实时音视频与生成模型</option><option value="8">具身智能与机器人</option><option value="9">科学发现与形式化验证</option></select>
+<button class="export" type="button" id="csv">导出 CSV ↓</button></div>
+<nav aria-label="快速筛选" class="chips">
+<button data-flag="all" aria-pressed="true">全部团队</button>
+<button data-flag="first" aria-pressed="false">优先关注 12</button>
+<button data-flag="neo" aria-pressed="false">Neo Labs</button>
+<button data-flag="cn" aria-pressed="false">中国团队</button>
+<button data-flag="open" aria-pressed="false">有权重或代码</button>
+<button data-flag="vision" aria-pressed="false">三维与机器人</button>
+<button data-flag="early" aria-pressed="false">研究目标待验证</button>
+</nav>
+<div class="result"><span id="count" aria-live="polite"></span><button id="reset">清除筛选</button></div>
+</div>
+<div id="empty" hidden>没有匹配的团队。可更换关键词，或清除筛选后再试。</div>
+<div id="list"><section class="topic" id="topic-1"><div class="label"><span class="gn">01</span><h2>通用模型与智能体</h2><span class="qt">7 家</span></div>
+    <p class="guidance">将模型、工具和执行框架拆开评估，尤其关注任务中断后的恢复能力。</p><article data-cat="G" data-cn="0" data-st="P" data-top="1" data-topic="1">
+      <div class="org"><div class="info"><b class="priority" title="优先关注">优先</b><span>通用模型</span><span class="stage P">产品与 API</span></div>
+      <h3>Google DeepMind</h3></div>
+      <div class="find"><h4>交互式仿真与机器人</h4><p>Genie 4 允许用户实时改变场景，Gemini Robotics 2 研究全身控制。两条路线为检验世界模型的实际效用提供了参照。</p><div class="sources"><a target="_blank" rel="noopener noreferrer" href="https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/">Genie 4<span aria-hidden="true">↗</span></a><a target="_blank" rel="noopener noreferrer" href="https://deepmind.google/blog/gemini-robotics-2-brings-whole-body-intelligence-to-robots/">Robotics 2<span aria-hidden="true">↗</span></a><a target="_blank" rel="noopener noreferrer" href="https://epoch.ai/models/gemini-4-neon">Gemini 评测<span aria-hidden="true">↗</span></a></div></div>
+      <div class="metric"><span class="small">下一步看什么</span><p>增加仿真数据后，未见场景里的真机成功率提高多少？</p></div>
+    </article><article data-cat="G" data-cn="0" data-st="R" data-top="1" data-topic="1">
+      <div class="org"><div class="info"><b class="priority" title="优先关注">优先</b><span>通用模型</span><span class="stage R">研究披露</span></div>
+      <h3>OpenAI</h3></div>
+      <div class="find"><h4>复杂推理与科研协作</h4><p>Voyager 向部分合作方提供 GPT-Ada。已有物理学家披露使用模型推进研究的案例，相关工作仍处于预印本阶段。</p><div class="sources"><a target="_blank" rel="noopener noreferrer" href="https://openai.com/index/voyager/">Voyager<span aria-hidden="true">↗</span></a><a target="_blank" rel="noopener noreferrer" href="https://openai.com/index/gpt-ada-physics/">物理研究<span aria-hidden="true">↗</span></a><a target="_blank" rel="noopener noreferrer" href="https://epoch.ai/models/gpt-ada">独立评测<span aria-hidden="true">↗</span></a></div></div>
+      <div class="metric"><span class="small">下一步看什么</span><p>独立研究组能否复核关键结果？完成一次有效发现用了多少人力？</p></div>
+    </article><article data-cat="G" data-cn="0" data-st="C" data-top="1" data-topic="1">
+      <div class="org"><div class="info"><b class="priority" title="优先关注">优先</b><span>通用模型</span><span class="stage C">公开代码</span></div>
+      <h3>Anthropic</h3></div>
+      <div class="find"><h4>长任务智能体与可解释性</h4><p>Claude 的长任务实验将规划、生成和评估分别交给不同角色。团队也开放了追踪模型内部计算路径的工具。</p><div class="sources"><a target="_blank" rel="noopener noreferrer" href="https://www.anthropic.com/research/harness-design-long-running-apps">智能体实验<span aria-hidden="true">↗</span></a><a target="_blank" rel="noopener noreferrer" href="https://www.anthropic.com/research/open-source-circuit-tracing">电路追踪<span aria-hidden="true">↗</span></a><a target="_blank" rel="noopener noreferrer" href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">Claude 5.6<span aria-hidden="true">↗</span></a><a target="_blank" rel="noopener noreferrer" href="https://epoch.ai/models/claude-opus-5-6">独立评测<span aria-hidden="true">↗</span></a></div></div>
+      <div class="metric"><span class="small">下一步看什么</span><p>固定模型和预算，只改执行框架，跨仓库任务的通过率能提升多少？</p></div>
+    </article><article data-cat="G" data-cn="1" data-st="P" data-top="0" data-topic="1">
+      <div class="org"><div class="info"><span>通用模型</span><span class="stage P">产品与 API</span></div>
+      <h3>字节跳动 Seed</h3></div>
+      <div class="find"><h4>实时多模态与三维生成</h4><p>SeedRealtime 联合处理视听信息与时序线索，支持全双工交互。Seed3D 允许用参考视图控制几何细节。</p><div class="sources"><a target="_blank" rel="noopener noreferrer" href="https://seed.bytedance.com/en/models">模型目录<span aria-hidden="true">↗</span></a></div></div>
+      <div class="metric"><span class="small">下一步看什么</span><p>多人抢话、画面切换时，模型能否认清指代并及时停说？</p></div>
+    </article><article data-cat="G" data-cn="0" data-st="P" data-top="0" data-topic="1">
+      <div class="org"><div class="info"><span>通用模型</span><span class="stage P">产品与 API</span></div>
+      <h3>Meta Superintelligence Labs</h3></div>
+      <div class="find"><h4>个人智能体与眼镜</h4><p>Muse Wonder 系列面向个人和专业任务。结合 Meta 的 AI 眼镜产品，可持续观察随身助手的交互设计。</p><div class="sources"><a target="_blank" rel="noopener noreferrer" href="https://about.fb.com/news/2026/10/introducing-muse-wonder-models/">Muse Wonder<span aria-hidden="true">↗</span></a><a target="_blank" rel="noopener noreferrer" href="https://about.fb.com/news/2026/12/meta-2026-highlights-ai-glasses-data-centers-muse-youth-well-being/">眼镜与助手<span aria-hidden="true">↗</span></a></div></div>
+      <div class="metric"><span class="small">下一步看什么</span><p>眼镜视角频繁转动时，助手能否持续跟踪物体、任务和用户意图？</p></div>
+    </article><article data-cat="G" data-cn="0" data-st="P" data-top="0" data-topic="1">
+      <div class="org"><div class="info"><span>通用模型</span><span class="stage P">产品与 API</span></div>
+      <h3>SpaceXSI（原 xAI）</h3></div>
+      <div class="find"><h4>软件工程智能体</h4><p>Grok Build 把共享项目、并行云端智能体和代码审查串到同一工作流中。</p><div class="sources"><a target="_blank" rel="noopener noreferrer" href="https://x.ai/build">Grok Build<span aria-hidden="true">↗</span></a><a target="_blank" rel="noopener noreferrer" href="https://www.reuters.com/business/media-telecom/musk-says-he-will-rename-spacexai-spacexsi-2026-10-04/">更名报道<span aria-hidden="true">↗</span></a></div></div>
+      <div class="metric"><span class="small">下一步看什么</span><p>并发任务增加后，合并冲突、返工时间和总成本怎样变化？</p></div>
+    </article><article data-cat="G" data-cn="0" data-st="P" data-top="0" data-topic="1">
+      <div class="org"><div class="info"><span>通用模型</span><span class="stage P">产品与 API</span></div>
+      <h3>Microsoft AI</h3></div>
+      <div class="find"><h4>专用模型与通用推理</h4><p>MAI 系列覆盖推理、代码、转写、图像和语音。适合研究多模型系统里的任务分工。</p><div class="sources"><a target="_blank" rel="noopener noreferrer" href="https://microsoft.ai/news/building-a-hillclimbing-machine-launching-seven-new-mai-models/">MAI 系列<span aria-hidden="true">↗</span></a></div></div>
+      <div class="metric"><span class="small">下一步看什么</span><p>把简单请求交给专用模型后，在相同质量下能节省多少延迟和算力？</p></div>
+    </article></section>
+<section class="topic" id="topic-2"><div class="label"><span class="gn">02</span><h2>开放权重与推理效率</h2><span class="qt">11 家</span></div>
+    <p class="guidance">比较同一硬件上的端到端表现。长上下文、视觉 token 和 KV 缓存会改变成本结构。</p><article data-cat="G" data-cn="1" data-st="W" data-top="1" data-topic="2">
+      <div class="org"><div class="info"><b class="priority" title="优先关注">优先</b><span>通用模型</span><span class="stage W">开放权重</span></div>
+      <h3>DeepSeek</h3><div class="person">梁文锋</div></div>
+      <div class="find"><h4>长上下文的显存与带宽</h4><p>V4.1-Flash 的 CSA2 在层间共享部分 KV 和稀疏索引，结合 FP4 主 KV 缓存压缩长上下文的存储开销。</p><div class="sources"><a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash">模型卡与权重<span aria-hidden="true">↗</span></a></div></div>
+      <div class="metric"><span class="small">下一步看什么</span><p>与上一代相比，固定硬件和并发，显存节省能否转化成解码吞吐提升？</p></div>
+    </article><article data-cat="G" data-cn="1" data-st="W" data-top="1" data-topic="2">
+      <div class="org"><div class="info"><b class="priority" title="优先关注">优先</b><span>通用模型</span><span class="stage W">开放权重</span></div>
+      <h3>阿里巴巴 Qwen</h3></div>
+      <div class="find"><h4>开放多模态模型与本地部署</h4><p>Qwen4-35B-A3B 混合线性注意力与稀疏注意力。可用公开权重研究视觉输入、长上下文和量化的共同影响。</p><div class="sources"><a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/Qwen/Qwen4-35B-A3B">模型卡与权重<span aria-hidden="true">↗</span></a></div></div>
+      <div class="metric"><span class="small">下一步看什么</span><p>同一块 GPU 上，4 bit 量化对小字识别、空间推理和首 token 延迟各有什么影响？</p></div>
+    </article><article data-cat="G" data-cn="1" data-st="W" data-top="0" data-topic="2">
+      <div class="org"><div class="info"><span>通用模型</span><span class="stage W">开放权重</span></div>
+      <h3>月之暗面 Moonshot AI</h3><div class="person">杨植麟</div></div>
+      <div class="find"><h4>长上下文与任务分解</h4><p>Kimi K3.1 Pro 是开放权重的原生多模态模型。官方还展示了由 Pro 分解任务、多个 K3.2 Flash 并行执行的案例。</p><div class="sources"><a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/moonshotai/Kimi-K3.1-Pro">K3.1 Pro<span aria-hidden="true">↗</span></a><a target="_blank" rel="noopener noreferrer" href="https://www.kimi.com/en/product-updates/weekly-update-2026-12-22">多智能体案例<span aria-hidden="true">↗</span></a></div></div>
+      <div class="metric"><span class="small">下一步看什么</span><p>固定总成本，子任务并行能否改善项目完成率，还是只缩短等待时间？</p></div>
+    </article><article data-cat="G" data-cn="1" data-st="W" data-top="0" data-topic="2">
+      <div class="org"><div class="info"><span>通用模型</span><span class="stage W">开放权重</span></div>
+      <h3>智谱 Z.ai</h3></div>
+      <div class="find"><h4>后训练对编程能力的贡献</h4><p>团队披露 GLM-5.3 与 5.2 共用基座，主要变化来自后训练。两版适合作为对照，研究长任务中的错误恢复。</p><div class="sources"><a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/zai-org/GLM-5.3">GLM-5.3<span aria-hidden="true">↗</span></a></div></div>
+      <div class="metric"><span class="small">下一步看什么</span><p>相同工具和上下文预算下，新版本在哪一类中途失败上改善最大？</p></div>
+    </article><article data-cat="G" data-cn="1" data-st="W" data-top="0" data-topic="2">
+      <div class="org"><div class="info"><span>通用模型</span><span class="stage W">开放权重</span></div>
+      <h3>腾讯混元 Hy</h3></div>
+      <div class="find"><h4>面向工具的强化学习</h4><p>Hy4.1 Flash 把 WorkBuddy 执行框架引入 RL 训练，并提供低比特权重。可切换框架评估迁移效果。</p><div class="sources"><a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/tencent/Hy4.1-flash">模型卡<span aria-hidden="true">↗</span></a><a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/tencent/Hy4.1-flash-INT4">INT4<span aria-hidden="true">↗</span></a></div></div>
+      <div class="metric"><span class="small">下一步看什么</span><p>换一套工具描述和执行框架后，任务完成率还能保留多少？</p></div>
+    </article><article data-cat="G" data-cn="1" data-st="W" data-top="0" data-topic="2">
+      <div class="org"><div class="info"><span>通用模型</span><span class="stage W">开放权重</span></div>
+      <h3>小米 MiMo</h3></div>
+      <div class="find"><h4>原生多模态基座</h4><p>MiMo-V2.5-Base 统一理解文本、图像、音频与视频。Naive AI 选用该基座继续训练，提供了一组衍生模型对照。</p><div class="sources"><a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/XiaomiMiMo/MiMo-V2.5-Base">基座权重<span aria-hidden="true">↗</span></a><a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/NaiveAI/Naive-N0.5-Flash">衍生模型<span aria-hidden="true">↗</span></a></div></div>
+      <div class="metric"><span class="small">下一步看什么</span><p>混合输入中，哪些能力依赖音画同步？分别打乱时间顺序和屏蔽单一模态来检验。</p></div>
+    </article><article data-cat="G" data-cn="1" data-st="W" data-top="0" data-topic="2">
+      <div class="org"><div class="info"><span>通用模型</span><span class="stage W">开放权重</span></div>
+      <h3>阶跃星辰 StepFun</h3></div>
+      <div class="find"><h4>可调推理预算的视觉语言模型</h4><p>Step 3.7 Flash 采用稀疏 MoE 与视觉编码器，支持多档推理强度。</p><div class="sources"><a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/stepfun-ai/Step-3.7-Flash">Step 3.7 Flash<span aria-hidden="true">↗</span></a></div></div>
+      <div class="metric"><span class="small">下一步看什么</span><p>对于看图推理，增加视觉分辨率和增加思考 token，哪一种收益更大？</p></div>
+    </article><article data-cat="N" data-cn="0" data-st="W" data-top="0" data-topic="2">
+      <div class="org"><div class="info"><span>Neo Lab</span><span class="stage W">开放权重</span></div>
+      <h3>Reflection AI</h3><div class="person">Misha Laskin · Ioannis Antonoglou</div></div>
+      <div class="find"><h4>开放权重的编程智能体</h4><p>Beam 是面向代码、推理和长任务的稀疏 MoE。团队同时披露了预训练和强化学习的设计。</p><div class="sources"><a target="_blank" rel="noopener noreferrer" href="https://reflection.ai/blog/introducing-beam">技术介绍<span aria-hidden="true">↗</span></a><a target="_blank" rel="noopener noreferrer" href="https://reflection.ai/blog/beam-is-available">权重发布<span aria-hidden="true">↗</span></a></div></div>
+      <div class="metric"><span class="small">下一步看什么</span><p>固定沙箱与推理预算后，跨仓库成功率和每次有效提交成本如何？</p></div>
+    </article><article data-cat="G" data-cn="0" data-st="W" data-top="0" data-topic="2">
+      <div class="org"><div class="info"><span>通用模型</span><span class="stage W">开放权重</span></div>
+      <h3>Mistral AI</h3><div class="person">Arthur Mensch</div></div>
+      <div class="find"><h4>紧凑模型与本地推理</h4><p>Mistral 5 Nano 和 Flash 与 NVIDIA 合作开发。工业图纸和 CAD 检查是适合单独测量的视觉推理任务。</p><div class="sources"><a target="_blank" rel="noopener noreferrer" href="https://mistral.ai/news/mistral-5/">Mistral 5<span aria-hidden="true">↗</span></a></div></div>
+      <div class="metric"><span class="small">下一步看什么</span><p>固定显存上限后，模型能否准确读取工程图中的尺寸、遮挡与装配关系？</p></div>
+    </article><article data-cat="G" data-cn="0" data-st="W" data-top="0" data-topic="2">
+      <div class="org"><div class="info"><span>通用模型</span><span class="stage W">开放权重</span></div>
+      <h3>Amazon Frontier Model Research</h3></div>
+      <div class="find"><h4>开放权重的企业智能体</h4><p>Ergo 面向软件开发和企业工具调用。适合比较服务部署与自行托管两种条件下的任务成本。</p><div class="sources"><a target="_blank" rel="noopener noreferrer" href="https://www.aboutamazon.com/amazon-ergo">Amazon Ergo<span aria-hidden="true">↗</span></a></div></div>
+      <div class="metric"><span class="small">下一步看什么</span><p>在相同的请求分布和等待时间上限下，每个通过验收的任务要花多少？</p></div>
+    </article><article data-cat="G" data-cn="0" data-st="W" data-top="0" data-topic="2">
+      <div class="org"><div class="info"><span>通用模型</span><span class="stage W">开放权重</span></div>
+      <h3>Cohere</h3><div class="person">Aidan Gomez</div></div>
+      <div class="find"><h4>企业多语言与私有化部署</h4><p>Command A+ 将多语言、多模态与工具调用结合，并以 Apache 2.0 许可发布。</p><div class="sources"><a target="_blank" rel="noopener noreferrer" href="https://cohere.com/blog/command-a-plus">Command A+<span aria-hidden="true">↗</span></a></div></div>
+      <div class="metric"><span class="small">下一步看什么</span><p>对中英日混合文档，检索、引用定位和生成分别造成多少错误？</p></div>
+    </article></section>
+<section class="topic" id="topic-3"><div class="label"><span class="gn">03</span><h2>实时交互与强化学习</h2><span class="qt">7 家</span></div>
+    <p class="guidance">交互看延迟分布和误触，训练看有效轨迹吞吐与策略滞后，持续学习看旧任务遗忘。</p><article data-cat="N" data-cn="0" data-st="P" data-top="1" data-topic="3">
+      <div class="org"><div class="info"><b class="priority" title="优先关注">优先</b><span>Neo Lab</span><span class="stage P">产品与 API</span></div>
+      <h3>Thinking Machines Lab</h3><div class="person">Mira Murati · John Schulman</div></div>
+      <div class="find"><h4>全双工交互与后训练</h4><p>Inkling Interaction 让持续的视听对话与异步工具调用并行。Tinker 则把分布式后训练能力开放给研究者。</p><div class="sources"><a target="_blank" rel="noopener noreferrer" href="https://thinkingmachines.ai/news/inkling-interaction/">Inkling Interaction<span aria-hidden="true">↗</span></a><a target="_blank" rel="noopener noreferrer" href="https://tinker-docs.thinkingmachines.ai/tinker/">Tinker<span aria-hidden="true">↗</span></a></div></div>
+      <div class="metric"><span class="small">下一步看什么</span><p>后台任务运行时，打断到停说的 P95 延迟、误打断率和任务完成率如何变化？</p></div>
+    </article><article data-cat="N" data-cn="0" data-st="W" data-top="0" data-topic="3">
+      <div class="org"><div class="info"><span>Neo Lab</span><span class="stage W">开放权重</span></div>
+      <h3>Prime Intellect</h3></div>
+      <div class="find"><h4>异步 RL 与训练环境</h4><p>INTELLECT-4 基于 DeepSeek-V4-Flash-Base 后训练，联合设计执行框架、训练环境和异步 RL 系统。</p><div class="sources"><a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/PrimeIntellect/INTELLECT-4">模型权重<span aria-hidden="true">↗</span></a><a target="_blank" rel="noopener noreferrer" href="https://www.primeintellect.ai/papers/intellect-4.pdf">技术报告<span aria-hidden="true">↗</span></a></div></div>
+      <div class="metric"><span class="small">下一步看什么</span><p>固定训练 GPU 时，环境并发、策略滞后与训练稳定性怎样相互影响？</p></div>
+    </article><article data-cat="G" data-cn="1" data-st="R" data-top="0" data-topic="3">
+      <div class="org"><div class="info"><span>通用模型</span><span class="stage R">研究披露</span></div>
+      <h3>MiniMax</h3><div class="person">闫俊杰</div></div>
+      <div class="find"><h4>大规模智能体强化学习</h4><p>M4 背后的 Forge V2.0 通过预测调度处理长尾轨迹，并拆分视觉编码、预填充和解码阶段。</p><div class="sources"><a target="_blank" rel="noopener noreferrer" href="https://www.minimax.io/blog/forge-v2">Forge V2.0<span aria-hidden="true">↗</span></a></div></div>
+      <div class="metric"><span class="small">下一步看什么</span><p>相同任务分布下，P99 轨迹耗时、GPU 空转和有效样本吞吐如何变化？</p></div>
+    </article><article data-cat="N" data-cn="0" data-st="P" data-top="0" data-topic="3">
+      <div class="org"><div class="info"><span>Neo Lab</span><span class="stage P">产品与 API</span></div>
+      <h3>humans&amp;</h3><div class="person">Andi Peng · Eric Zelikman</div></div>
+      <div class="find"><h4>多人协作与用户建模</h4><p>Ampersand 面向多人合作，Persimmon 探索用户建模。适合检验模型如何处理多人目标和偏好。</p><div class="sources"><a target="_blank" rel="noopener noreferrer" href="https://humansand.ai/blogs/">模型与评测<span aria-hidden="true">↗</span></a></div></div>
+      <div class="metric"><span class="small">下一步看什么</span><p>多人的偏好相互冲突时，模型能否正确归因并减少协调轮次？</p></div>
+    </article><article data-cat="N" data-cn="1" data-st="C" data-top="0" data-topic="3">
+      <div class="org"><div class="info"><span>Neo Lab</span><span class="stage C">公开代码</span></div>
+      <h3>Mind Lab</h3></div>
+      <div class="find"><h4>持续学习与低成本后训练</h4><p>MinT 提供用 LoRA 进行强化学习的 Python 工具。可把真实任务轨迹转成增量训练实验。</p><div class="sources"><a target="_blank" rel="noopener noreferrer" href="https://github.com/MindLab-Research/mindlab-toolkit">MinT 代码<span aria-hidden="true">↗</span></a><a target="_blank" rel="noopener noreferrer" href="https://about.geekpark.net/the-contrarian-bets-of-a-chinese-neo-lab/">团队访谈<span aria-hidden="true">↗</span></a></div></div>
+      <div class="metric"><span class="small">下一步看什么</span><p>连续更新多个任务后，旧任务遗忘多少？增益能否超过仅检索历史记录的基线？</p></div>
+    </article><article data-cat="N" data-cn="0" data-st="P" data-top="0" data-topic="3">
+      <div class="org"><div class="info"><span>Neo Lab</span><span class="stage P">产品与 API</span></div>
+      <h3>River AI</h3><div class="person">Igor Babuschkin</div></div>
+      <div class="find"><h4>可个性化的模型训练</h4><p>River API 支持用户适配模型。团队将长期个性化与持续学习列为后续目标。</p><div class="sources"><a target="_blank" rel="noopener noreferrer" href="https://river.ai/introducing-river-ai">River API<span aria-hidden="true">↗</span></a></div></div>
+      <div class="metric"><span class="small">下一步看什么</span><p>偏好改变时，模型需要多少新反馈才能更新，能否可靠撤销旧偏好？</p></div>
+    </article><article data-cat="N" data-cn="1" data-st="V" data-top="0" data-topic="3">
+      <div class="org"><div class="info"><span>Neo Lab</span><span class="stage V">研究目标</span></div>
+      <h3>语用科技 Pragmatik Labs</h3><div class="person">林俊旸</div></div>
+      <div class="find"><h4>数字与物理智能体</h4><p>林俊旸创立的团队提出同时面向知识工作和物理环境，研究工具使用、反馈学习与动作协同。</p><div class="sources"><a target="_blank" rel="noopener noreferrer" href="https://pragmatik.com/">团队方向<span aria-hidden="true">↗</span></a><a target="_blank" rel="noopener noreferrer" href="https://dealroom.co/news/144630-pragmatik-labs-officially-launches-to-build-digital-and-physical-ai-agen/">创立报道<span aria-hidden="true">↗</span></a></div></div>
+      <div class="metric"><span class="small">下一步看什么</span><p>是否有同一套策略跨越软件环境和物理环境的受控实验？</p></div>
+    </article></section>
+<section class="topic" id="topic-4"><div class="label"><span class="gn">04</span><h2>自动化研究与工程优化</h2><span class="qt">6 家</span></div>
+    <p class="guidance">计入搜索和失败实验的全部成本，再检验结论能否迁移到更大规模。</p><article data-cat="N" data-cn="0" data-st="R" data-top="1" data-topic="4">
+      <div class="org"><div class="info"><b class="priority" title="优先关注">优先</b><span>Neo Lab</span><span class="stage R">研究披露</span></div>
+      <h3>Recursive Superintelligence</h3><div class="person">Richard Socher · 田渊栋</div></div>
+      <div class="find"><h4>自动化机器学习研究</h4><p>团队公开了自动提议、运行和复核实验的流程，以及小型语言模型训练和 GPU 内核优化的实验结果。</p><div class="sources"><a target="_blank" rel="noopener noreferrer" href="https://recursive.com/updates/first-steps-toward-automated-ai-research">实验与产物<span aria-hidden="true">↗</span></a><a target="_blank" rel="noopener noreferrer" href="https://recursive.com/updates/introducing-recursive-flint">Flint<span aria-hidden="true">↗</span></a></div></div>
+      <div class="metric"><span class="small">下一步看什么</span><p>把搜索过程的全部算力计入成本后，收益能否迁移到更大模型和未见硬件？</p></div>
+    </article><article data-cat="N" data-cn="0" data-st="C" data-top="0" data-topic="4">
+      <div class="org"><div class="info"><span>Neo Lab</span><span class="stage C">公开代码</span></div>
+      <h3>Sakana AI</h3><div class="person">David Ha · Llion Jones</div></div>
+      <div class="find"><h4>进化搜索与智能体编排</h4><p>Darwin Gödel Machine 在候选程序中搜索并修改自身代码。Sakana Code 则公开了可扩展的智能体实现。</p><div class="sources"><a target="_blank" rel="noopener noreferrer" href="https://sakana.ai/dgm/">进化实验<span aria-hidden="true">↗</span></a><a target="_blank" rel="noopener noreferrer" href="https://sakana.ai/sakana-code-release/">Sakana Code<span aria-hidden="true">↗</span></a></div></div>
+      <div class="metric"><span class="small">下一步看什么</span><p>相同推理成本下，保留多个分支能否优于单一最优策略反复重试？</p></div>
+    </article><article data-cat="N" data-cn="0" data-st="R" data-top="0" data-topic="4">
+      <div class="org"><div class="info"><span>Neo Lab</span><span class="stage R">研究披露</span></div>
+      <h3>Mirendil</h3><div class="person">Behnam Neyshabur · Harsh Mehta</div></div>
+      <div class="find"><h4>并行实验与消融分析</h4><p>Lor 的技术介绍展示了多智能体并行编写代码、调用 GPU 运行实验并迭代的流程，发布时处于内测阶段。</p><div class="sources"><a target="_blank" rel="noopener noreferrer" href="https://mirendil.com/news/meet-lor/">Lor 介绍<span aria-hidden="true">↗</span></a></div></div>
+      <div class="metric"><span class="small">下一步看什么</span><p>有多少实验可由第三方从日志和配置完整复跑？失败实验有没有被保留？</p></div>
+    </article><article data-cat="N" data-cn="1" data-st="W" data-top="0" data-topic="4">
+      <div class="org"><div class="info"><span>Neo Lab</span><span class="stage W">开放权重</span></div>
+      <h3>Naive AI</h3></div>
+      <div class="find"><h4>稀疏注意力改造与科研编程</h4><p>Naive-N0.5-Flash 在 MiMo-V2.5 基座上替换全局注意力层并继续训练。模型卡明确区分了访存减少和完整 KV 缓存保留。</p><div class="sources"><a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/NaiveAI/Naive-N0.5-Flash">模型与改造细节<span aria-hidden="true">↗</span></a></div></div>
+      <div class="metric"><span class="small">下一步看什么</span><p>把架构、长序列继续训练和后训练分开消融，各自贡献多少？</p></div>
+    </article><article data-cat="N" data-cn="0" data-st="V" data-top="0" data-topic="4">
+      <div class="org"><div class="info"><span>Neo Lab</span><span class="stage V">研究目标</span></div>
+      <h3>Discovery Loop</h3><div class="person">Jeff Dean · Oriol Vinyals</div></div>
+      <div class="find"><h4>自动化实验迭代</h4><p>Jeff Dean、Sanjay Ghemawat、Quoc Le 和 Oriol Vinyals 的团队计划从机器学习实验入手，自动提出、运行并分析实验。</p><div class="sources"><a target="_blank" rel="noopener noreferrer" href="https://www.discoveryloop.com/">创始团队与计划<span aria-hidden="true">↗</span></a></div></div>
+      <div class="metric"><span class="small">下一步看什么</span><p>首次公开端到端结果时，能否把失败成本和研究者实际介入次数一起披露？</p></div>
+    </article><article data-cat="N" data-cn="0" data-st="W" data-top="0" data-topic="4">
+      <div class="org"><div class="info"><span>Neo Lab</span><span class="stage W">开放权重</span></div>
+      <h3>Ricursive Intelligence</h3><div class="person">Anna Goldie · Azalia Mirhoseini</div></div>
+      <div class="find"><h4>AI 芯片与模型协同设计</h4><p>从芯片设计切入，公开了内部模型的通用变体 Ripple-65B Preview。它与研究自动化实验的 Recursive 是两家公司。</p><div class="sources"><a target="_blank" rel="noopener noreferrer" href="https://www.ricursive.com/ripple">Ripple<span aria-hidden="true">↗</span></a><a target="_blank" rel="noopener noreferrer" href="https://www.ricursive.com/">研发方向<span aria-hidden="true">↗</span></a></div></div>
+      <div class="metric"><span class="small">下一步看什么</span><p>从设计到实测，芯片功耗、面积、时序和研发时长能否一起改善？</p></div>
+    </article></section>
+<section class="topic" id="topic-5"><div class="label"><span class="gn">05</span><h2>学习机制与模型架构</h2><span class="qt">7 家</span></div>
+    <p class="guidance">把数据量、训练算力、测试时算力分别固定，识别真正来自方法的增益。</p><article data-cat="N" data-cn="0" data-st="V" data-top="0" data-topic="5">
+      <div class="org"><div class="info"><span>Neo Lab</span><span class="stage V">研究目标</span></div>
+      <h3>Ineffable Intelligence</h3><div class="person">David Silver</div></div>
+      <div class="find"><h4>从经验中学习的强化学习系统</h4><p>David Silver 团队希望建立一个通过与环境交互、自行发现知识和技能的通用学习系统。</p><div class="sources"><a target="_blank" rel="noopener noreferrer" href="https://www.ineffable.ai/">研究目标<span aria-hidden="true">↗</span></a></div></div>
+      <div class="metric"><span class="small">下一步看什么</span><p>在弱奖励和新环境中，达到相同能力需要多少交互？环境或奖励中预埋了多少先验？</p></div>
+    </article><article data-cat="N" data-cn="0" data-st="V" data-top="0" data-topic="5">
+      <div class="org"><div class="info"><span>Neo Lab</span><span class="stage V">研究目标</span></div>
+      <h3>Ndea</h3><div class="person">François Chollet · Mike Knoop</div></div>
+      <div class="find"><h4>深度学习引导的程序合成</h4><p>François Chollet 和 Mike Knoop 的团队研究如何用神经网络引导离散程序搜索，从少量例子中归纳规则。</p><div class="sources"><a target="_blank" rel="noopener noreferrer" href="https://ndea.com/">方法说明<span aria-hidden="true">↗</span></a><a target="_blank" rel="noopener noreferrer" href="https://ndea.com/about">创始人<span aria-hidden="true">↗</span></a></div></div>
+      <div class="metric"><span class="small">下一步看什么</span><p>未见任务上，固定测试时算力后，样本效率和跨任务复用率能否同时提高？</p></div>
+    </article><article data-cat="N" data-cn="0" data-st="V" data-top="0" data-topic="5">
+      <div class="org"><div class="info"><span>Neo Lab</span><span class="stage V">研究目标</span></div>
+      <h3>Safe Superintelligence（SSI）</h3><div class="person">Ilya Sutskever · Daniel Levy</div></div>
+      <div class="find"><h4>安全与能力协同发展</h4><p>Ilya Sutskever 等人创立，公开目标是同步推进安全性和能力。所引材料以使命与组织更新为主，无法据此估计模型水平。</p><div class="sources"><a target="_blank" rel="noopener noreferrer" href="https://ssi.inc/">使命<span aria-hidden="true">↗</span></a><a target="_blank" rel="noopener noreferrer" href="https://ssi.inc/updates">官方动态<span aria-hidden="true">↗</span></a></div></div>
+      <div class="metric"><span class="small">下一步看什么</span><p>是否公开模型能力边界、评测方法和可复核的安全结果？</p></div>
+    </article><article data-cat="N" data-cn="0" data-st="C" data-top="0" data-topic="5">
+      <div class="org"><div class="info"><span>Neo Lab</span><span class="stage C">公开代码</span></div>
+      <h3>Goodfire</h3><div class="person">Eric Ho · Tom McGrath</div></div>
+      <div class="find"><h4>机制可解释性与训练干预</h4><p>Mechanistic Shaping 区分模型表达了什么、做决策时实际依赖什么。团队提供了研究代码。</p><div class="sources"><a target="_blank" rel="noopener noreferrer" href="https://github.com/goodfire-ai/reliance">研究代码<span aria-hidden="true">↗</span></a></div></div>
+      <div class="metric"><span class="small">下一步看什么</span><p>在分布偏移下，训练干预能否减少对伪相关特征的依赖，同时保住主任务指标？</p></div>
+    </article><article data-cat="N" data-cn="0" data-st="P" data-top="0" data-topic="5">
+      <div class="org"><div class="info"><span>Neo Lab</span><span class="stage P">产品与 API</span></div>
+      <h3>Inception</h3></div>
+      <div class="find"><h4>扩散式语言模型</h4><p>Mercury 3 用扩散过程生成文本。相比逐 token 解码，值得研究并行生成与反复修正的代价。</p><div class="sources"><a target="_blank" rel="noopener noreferrer" href="https://www.inceptionlabs.ai/blog/introducing-mercury-3">Mercury 3<span aria-hidden="true">↗</span></a></div></div>
+      <div class="metric"><span class="small">下一步看什么</span><p>在相同质量、批大小与硬件下，首段可读文本的延迟和端到端时间各如何变化？</p></div>
+    </article><article data-cat="N" data-cn="0" data-st="W" data-top="0" data-topic="5">
+      <div class="org"><div class="info"><span>Neo Lab</span><span class="stage W">开放权重</span></div>
+      <h3>Liquid AI</h3><div class="person">Ramin Hasani · Mathias Lechner</div></div>
+      <div class="find"><h4>小模型与端侧推理</h4><p>LFM3 在共享骨干上支持视觉、音频和文本，发布了基座及后训练权重，适合作为本地多模态方案的参照。</p><div class="sources"><a target="_blank" rel="noopener noreferrer" href="https://www.liquid.ai/blog/lfm3">LFM3<span aria-hidden="true">↗</span></a></div></div>
+      <div class="metric"><span class="small">下一步看什么</span><p>在手机或 XR 芯片上持续运行十分钟后，吞吐、功耗和峰值内存是多少？</p></div>
+    </article><article data-cat="N" data-cn="0" data-st="V" data-top="0" data-topic="5">
+      <div class="org"><div class="info"><span>Neo Lab</span><span class="stage V">研究目标</span></div>
+      <h3>Flapping Airplanes</h3><div class="person">Ben Spector · Asher Spector</div></div>
+      <div class="find"><h4>数据效率</h4><p>团队把降低训练对数据量的依赖列为核心目标。此处仅收录其公开研究方向。</p><div class="sources"><a target="_blank" rel="noopener noreferrer" href="https://sequoiacap.com/companies/flapping-airplanes">投资方介绍<span aria-hidden="true">↗</span></a></div></div>
+      <div class="metric"><span class="small">下一步看什么</span><p>同一数据质量和训练预算下，学习曲线是否整体改善？能否扩展到更大模型？</p></div>
+    </article></section>
+<section class="topic" id="topic-6"><div class="label"><span class="gn">06</span><h2>世界模型与空间智能</h2><span class="qt">6 家</span></div>
+    <p class="guidance">把空间重建、动态预测和行动规划分开。分别测量几何误差、动作条件一致性和闭环成功率。</p><article data-cat="N" data-cn="0" data-st="R" data-top="1" data-topic="6">
+      <div class="org"><div class="info"><b class="priority" title="优先关注">优先</b><span>Neo Lab</span><span class="stage R">研究披露</span></div>
+      <h3>AMI Labs</h3><div class="person">Yann LeCun · 谢赛宁</div></div>
+      <div class="find"><h4>表征空间中的预测与规划</h4><p>团队在抽象表征上预测动作后果。Yann LeCun 参与的合作论文把长时域规划分段优化，减少单条长轨迹求解的困难。</p><div class="sources"><a target="_blank" rel="noopener noreferrer" href="https://amilabs.xyz/">研究路线<span aria-hidden="true">↗</span></a><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2612.27954">合作论文<span aria-hidden="true">↗</span></a></div></div>
+      <div class="metric"><span class="small">下一步看什么</span><p>固定感知骨干和推理预算，长时域规划的闭环成功率能否提高？</p></div>
+    </article><article data-cat="A" data-cn="0" data-st="R" data-top="1" data-topic="6">
+      <div class="org"><div class="info"><b class="priority" title="优先关注">优先</b><span>已并入 AMD</span><span class="stage R">研究披露</span></div>
+      <h3>World Labs（AMD）</h3><div class="person">李飞飞 · Justin Johnson</div></div>
+      <div class="find"><h4>显式三维场景生成</h4><p>Martel 从单张图生成 三维高斯表示或带纹理的网格，各视角共享同一份几何。AMD 已于 2026 年 11 月 16 日完成收购。</p><div class="sources"><a target="_blank" rel="noopener noreferrer" href="https://worldlabs.ai/blog/martel">Martel<span aria-hidden="true">↗</span></a><a target="_blank" rel="noopener noreferrer" href="https://ir.amd.com/news-events/press-releases/detail/1306/amd-completes-acquisition-of-world-labs">收购公告<span aria-hidden="true">↗</span></a></div></div>
+      <div class="metric"><span class="small">下一步看什么</span><p>遮挡区域补全是否合理？在有真值的场景中，米制尺度和局部几何误差多大？</p></div>
+    </article><article data-cat="N" data-cn="0" data-st="P" data-top="0" data-topic="6">
+      <div class="org"><div class="info"><span>Neo Lab</span><span class="stage P">产品与 API</span></div>
+      <h3>SpAItial</h3></div>
+      <div class="find"><h4>手机采集与三维重建</h4><p>Echo-3 利用手机采集重建带真实尺度的环境。适合与单图生成模型对照，分离真实观测和模型补全的区域。</p><div class="sources"><a target="_blank" rel="noopener noreferrer" href="https://spaitial.ai/blog/echo-3-release">Echo-3<span aria-hidden="true">↗</span></a></div></div>
+      <div class="metric"><span class="small">下一步看什么</span><p>用标定真值评测尺度漂移、薄结构完整率和重定位误差，结果怎样？</p></div>
+    </article><article data-cat="N" data-cn="0" data-st="R" data-top="0" data-topic="6">
+      <div class="org"><div class="info"><span>Neo Lab</span><span class="stage R">研究披露</span></div>
+      <h3>General Intuition</h3><div class="person">Pim de Witte</div></div>
+      <div class="find"><h4>动作标注视频与多智能体世界</h4><p>MIRA 根据多个玩家的操作实时预测同一游戏环境。多人同时行动提供了观察因果关系和遮挡的条件。</p><div class="sources"><a target="_blank" rel="noopener noreferrer" href="https://www.generalintuition.com/">MIRA<span aria-hidden="true">↗</span></a></div></div>
+      <div class="metric"><span class="small">下一步看什么</span><p>固定初始状态，只改变一位玩家的动作，其他物体的响应是否符合规则？</p></div>
+    </article><article data-cat="N" data-cn="0" data-st="R" data-top="0" data-topic="6">
+      <div class="org"><div class="info"><span>Neo Lab</span><span class="stage R">研究披露</span></div>
+      <h3>Odyssey</h3></div>
+      <div class="find"><h4>从动态预测到机器人动作</h4><p>Odyssey-3 以世界模型为基础，团队还探索在其上同时预测环境变化和下一步动作。</p><div class="sources"><a target="_blank" rel="noopener noreferrer" href="https://odyssey.systems/introducing-odyssey-3">Odyssey-3<span aria-hidden="true">↗</span></a></div></div>
+      <div class="metric"><span class="small">下一步看什么</span><p>控制相同的真实示范数量，世界模型预训练对跨平台迁移提供多少增益？</p></div>
+    </article><article data-cat="S" data-cn="0" data-st="R" data-top="0" data-topic="6">
+      <div class="org"><div class="info"><span>专项团队</span><span class="stage R">研究披露</span></div>
+      <h3>Waymo</h3></div>
+      <div class="find"><h4>多传感器驾驶仿真</h4><p>Waymo World Model 联合生成相机和激光雷达观测，可通过控制车辆输入、场景布局等方式构造反事实场景。</p><div class="sources"><a target="_blank" rel="noopener noreferrer" href="https://waymo.com/blog/2026/02/the-waymo-world-model-a-new-frontier-for-autonomous-driving-simulation/">技术介绍<span aria-hidden="true">↗</span></a></div></div>
+      <div class="metric"><span class="small">下一步看什么</span><p>传感器的时空对齐误差有多大？仿真与真实道路上的失败排序是否一致？</p></div>
+    </article></section>
+<section class="topic" id="topic-7"><div class="label"><span class="gn">07</span><h2>实时音视频与生成模型</h2><span class="qt">4 家</span></div>
+    <p class="guidance">长时间连续输入更容易暴露身份漂移、时序不稳和延迟抖动。</p><article data-cat="N" data-cn="0" data-st="W" data-top="0" data-topic="7">
+      <div class="org"><div class="info"><span>Neo Lab</span><span class="stage W">开放权重</span></div>
+      <h3>Black Forest Labs</h3><div class="person">Robin Rombach · Patrick Esser</div></div>
+      <div class="find"><h4>图像生成与多参考编辑</h4><p>FLUX 3 Image Klein 发布开放权重，覆盖文生图、图像编辑与多参考图生成。</p><div class="sources"><a target="_blank" rel="noopener noreferrer" href="https://bfl.ai/blog/flux-3-image-klein">FLUX 3<span aria-hidden="true">↗</span></a></div></div>
+      <div class="metric"><span class="small">下一步看什么</span><p>局部编辑时，未编辑区域的特征漂移、多参考主体一致性如何？</p></div>
+    </article><article data-cat="S" data-cn="0" data-st="P" data-top="0" data-topic="7">
+      <div class="org"><div class="info"><span>专项团队</span><span class="stage P">产品与 API</span></div>
+      <h3>Runway</h3></div>
+      <div class="find"><h4>可交互视频与虚拟角色</h4><p>GWM-1 驱动 Characters 接口，把图像、语音和角色行为纳入实时会话。</p><div class="sources"><a target="_blank" rel="noopener noreferrer" href="https://docs.dev.runwayml.com/characters/">接口文档<span aria-hidden="true">↗</span></a></div></div>
+      <div class="metric"><span class="small">下一步看什么</span><p>当对话持续数分钟时，口型同步、身份一致性与响应延迟能否同时稳定？</p></div>
+    </article><article data-cat="N" data-cn="0" data-st="R" data-top="0" data-topic="7">
+      <div class="org"><div class="info"><span>Neo Lab</span><span class="stage R">研究披露</span></div>
+      <h3>Decart</h3><div class="person">Dean Leitersdorf</div></div>
+      <div class="find"><h4>低时延视频变换</h4><p>Lucy 2.5 面向实时视频编辑，输入变化时持续更新每帧画面。它提供了观察时序一致性和交互延迟的实例。</p><div class="sources"><a target="_blank" rel="noopener noreferrer" href="https://decart.ai/publications/lucy-2-5-raising-the-bar-for-live-ai">Lucy 2.5<span aria-hidden="true">↗</span></a></div></div>
+      <div class="metric"><span class="small">下一步看什么</span><p>快速转头、手部遮挡与突然变光时，闪烁和运动到显示延迟如何变化？</p></div>
+    </article><article data-cat="N" data-cn="0" data-st="P" data-top="0" data-topic="7">
+      <div class="org"><div class="info"><span>Neo Lab</span><span class="stage P">产品与 API</span></div>
+      <h3>Cartesia</h3></div>
+      <div class="find"><h4>流式语音与轮次检测</h4><p>产品将语音识别、语音合成和轮次检测用于实时语音智能体，适合作为全双工模型的模块化对照。</p><div class="sources"><a target="_blank" rel="noopener noreferrer" href="https://docs.cartesia.ai/get-started/overview">语音接口<span aria-hidden="true">↗</span></a></div></div>
+      <div class="metric"><span class="small">下一步看什么</span><p>在停顿、附和与抢话混合的对话中，误切句率和首段音频延迟如何权衡？</p></div>
+    </article></section>
+<section class="topic" id="topic-8"><div class="label"><span class="gn">08</span><h2>具身智能与机器人</h2><span class="qt">10 家</span></div>
+    <p class="guidance">把场景、物体、任务和机器人本体分别留出，记录完整成功率、接管次数和失败恢复。</p><article data-cat="N" data-cn="0" data-st="R" data-top="1" data-topic="8">
+      <div class="org"><div class="info"><b class="priority" title="优先关注">优先</b><span>Neo Lab</span><span class="stage R">研究披露</span></div>
+      <h3>Physical Intelligence</h3><div class="person">Sergey Levine · Chelsea Finn</div></div>
+      <div class="find"><h4>动作原生预训练与长程操作</h4><p>π₁ 在多模态预训练阶段就纳入机器人动作。团队还用专家遥操作所需时长衡量任务难度，估计模型可处理的任务跨度。</p><div class="sources"><a target="_blank" rel="noopener noreferrer" href="https://www.pi.website/blog/pi1">π₁ 实验<span aria-hidden="true">↗</span></a><a target="_blank" rel="noopener noreferrer" href="https://www.pi.website/download/pi1.pdf">技术论文<span aria-hidden="true">↗</span></a></div></div>
+      <div class="metric"><span class="small">下一步看什么</span><p>陌生环境下，任务越长，完整成功率、错误恢复率与人工接管数如何变化？</p></div>
+    </article><article data-cat="N" data-cn="0" data-st="R" data-top="1" data-topic="8">
+      <div class="org"><div class="info"><b class="priority" title="优先关注">优先</b><span>Neo Lab</span><span class="stage R">研究披露</span></div>
+      <h3>Generalist</h3><div class="person">Pete Florence · Andy Zeng</div></div>
+      <div class="find"><h4>跨手型迁移与示范学习</h4><p>GEN-1 研究不同夹爪、五指手与工具之间的迁移。GEN-1.5 进一步展示根据一段人类示范推断任务的能力。</p><div class="sources"><a target="_blank" rel="noopener noreferrer" href="https://generalistai.com/blog/towards-machines-with-a-thousand-hands">跨手型实验<span aria-hidden="true">↗</span></a><a target="_blank" rel="noopener noreferrer" href="https://generalistai.com/blog/gen-1.5">单次示范<span aria-hidden="true">↗</span></a></div></div>
+      <div class="metric"><span class="small">下一步看什么</span><p>把新物体、新手型和新动作分开测试，哪一个最限制少样本泛化？</p></div>
+    </article><article data-cat="N" data-cn="0" data-st="R" data-top="0" data-topic="8">
+      <div class="org"><div class="info"><span>Neo Lab</span><span class="stage R">研究披露</span></div>
+      <h3>Skild AI</h3><div class="person">Deepak Pathak · Abhinav Gupta</div></div>
+      <div class="find"><h4>用真实交互改进流匹配策略</h4><p>FlowDPG 把强化学习用于 flow matching 动作策略。任务进展和最终结果都可提供反馈。</p><div class="sources"><a target="_blank" rel="noopener noreferrer" href="https://skild.ai/blogs/self-improvement-physical-world">FlowDPG<span aria-hidden="true">↗</span></a></div></div>
+      <div class="metric"><span class="small">下一步看什么</span><p>同等真机小时数下，与增加模仿数据相比，RL 能否更有效改善失败恢复？</p></div>
+    </article><article data-cat="N" data-cn="1" data-st="R" data-top="0" data-topic="8">
+      <div class="org"><div class="info"><span>Neo Lab</span><span class="stage R">研究披露</span></div>
+      <h3>流形空间 Manifold AI</h3></div>
+      <div class="find"><h4>联合预测画面、深度和动作</h4><p>WorldScape Policy 将预训练世界模型与轻量动作专家结合，用统一的流匹配目标建模 RGB、深度和连续动作块。</p><div class="sources"><a target="_blank" rel="noopener noreferrer" href="https://manifoldai.cn/assets/file/WorldScapePolicy.pdf">技术论文<span aria-hidden="true">↗</span></a></div></div>
+      <div class="metric"><span class="small">下一步看什么</span><p>深度信息对遮挡和接触操作的贡献有多大？换相机或增加深度噪声后还有效吗？</p></div>
+    </article><article data-cat="S" data-cn="1" data-st="R" data-top="0" data-topic="8">
+      <div class="org"><div class="info"><span>专项团队</span><span class="stage R">研究披露</span></div>
+      <h3>星海图 Galaxea AI</h3></div>
+      <div class="find"><h4>长记忆与低延迟控制</h4><p>G0.7 把视频预测用于训练，部署时可跳过未来帧的显式生成，同时保留较长的观测历史。</p><div class="sources"><a target="_blank" rel="noopener noreferrer" href="https://www.galaxea-ai.com/images/g07-model-v1/Galaxea_G0_7.pdf">G0.7 报告<span aria-hidden="true">↗</span></a></div></div>
+      <div class="metric"><span class="small">下一步看什么</span><p>训练时增加未来帧监督、推理时移除图像生成，能保留多少任务收益？</p></div>
+    </article><article data-cat="N" data-cn="0" data-st="R" data-top="0" data-topic="8">
+      <div class="org"><div class="info"><span>Neo Lab</span><span class="stage R">研究披露</span></div>
+      <h3>Genesis AI</h3><div class="person">Xian Zhou · Théophile Gervet</div></div>
+      <div class="find"><h4>灵巧手与人类动作迁移</h4><p>GENE-26.5 把接近人手尺度的机器人手与数据系统结合，尝试缩小人类动作示范与机器人执行的差距。</p><div class="sources"><a target="_blank" rel="noopener noreferrer" href="https://www.genesis.ai/news/press-release-gene-265">GENE-26.5<span aria-hidden="true">↗</span></a></div></div>
+      <div class="metric"><span class="small">下一步看什么</span><p>更换手部关节布局、物体摩擦或重量后，需要补多少条示范？</p></div>
+    </article><article data-cat="N" data-cn="0" data-st="R" data-top="0" data-topic="8">
+      <div class="org"><div class="info"><span>Neo Lab</span><span class="stage R">研究披露</span></div>
+      <h3>Sunday Robotics</h3><div class="person">Tony Zhao · Cheng Chi</div></div>
+      <div class="find"><h4>可穿戴采集与家务机器人</h4><p>团队用 Skill Capture Gloves 采集动作，让 Memo 的运动学与动力学设计适配人类示范。</p><div class="sources"><a target="_blank" rel="noopener noreferrer" href="https://www.sunday.ai/blog/beta">Memo 与手套<span aria-hidden="true">↗</span></a><a target="_blank" rel="noopener noreferrer" href="https://www.sunday.ai/company">研究团队<span aria-hidden="true">↗</span></a></div></div>
+      <div class="metric"><span class="small">下一步看什么</span><p>同一项家务在多个陌生家庭中，每小时需要几次远程接管？失败集中在哪一步？</p></div>
+    </article><article data-cat="S" data-cn="0" data-st="R" data-top="0" data-topic="8">
+      <div class="org"><div class="info"><span>专项团队</span><span class="stage R">研究披露</span></div>
+      <h3>Figure AI</h3></div>
+      <div class="find"><h4>人形机器人的全身协调</h4><p>Helix 02 把行走、平衡与操作放入同一控制系统，展示从视觉输入到全身动作的连续任务。</p><div class="sources"><a target="_blank" rel="noopener noreferrer" href="https://www.figure.ai/news/helix-02">Helix 02<span aria-hidden="true">↗</span></a></div></div>
+      <div class="metric"><span class="small">下一步看什么</span><p>移动中抓取、负重转身和被打断后恢复的成功率，与静止操作相差多少？</p></div>
+    </article><article data-cat="S" data-cn="1" data-st="R" data-top="0" data-topic="8">
+      <div class="org"><div class="info"><span>专项团队</span><span class="stage R">研究披露</span></div>
+      <h3>智元机器人 AGIBOT</h3></div>
+      <div class="find"><h4>动作级推理与执行</h4><p>Genie Operator-2 先生成动作意图序列，形成高层计划，再逐步执行。可与直接生成低层动作的策略对照。</p><div class="sources"><a target="_blank" rel="noopener noreferrer" href="https://www.agibot.com/news/newsroom/the-unity-of-reasoning-and-action-agibot-56">GO-2<span aria-hidden="true">↗</span></a></div></div>
+      <div class="metric"><span class="small">下一步看什么</span><p>增加动作级计划后，任务拆解错误和低层控制错误各减少多少？</p></div>
+    </article><article data-cat="S" data-cn="0" data-st="R" data-top="0" data-topic="8">
+      <div class="org"><div class="info"><span>专项团队</span><span class="stage R">研究披露</span></div>
+      <h3>NVIDIA</h3></div>
+      <div class="find"><h4>世界模型与机器人训练平台</h4><p>GR00T 2 建立在 Cosmos 之上，使用人类示范训练操作技能，并探索跨机器人迁移。</p><div class="sources"><a target="_blank" rel="noopener noreferrer" href="https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Open-Models-Advance-Frontier-for-Enterprises-and-Industries/default.aspx">Cosmos 与 GR00T<span aria-hidden="true">↗</span></a></div></div>
+      <div class="metric"><span class="small">下一步看什么</span><p>控制真机示范量后，仿真数据和跨本体数据分别能节省多少采集时间？</p></div>
+    </article></section>
+<section class="topic" id="topic-9"><div class="label"><span class="gn">09</span><h2>科学发现与形式化验证</h2><span class="qt">6 家</span></div>
+    <p class="guidance">材料发现看独立复测，数学证明看形式检查与原题语义是否一致，工程设计看实物测量。</p><article data-cat="N" data-cn="0" data-st="R" data-top="1" data-topic="9">
+      <div class="org"><div class="info"><b class="priority" title="优先关注">优先</b><span>Neo Lab</span><span class="stage R">研究披露</span></div>
+      <h3>Periodic Labs</h3><div class="person">Liam Fedus · Ekin Dogus Cubuk</div></div>
+      <div class="find"><h4>真实实验产生的学习信号</h4><p>团队用自有实验数据训练 Periodic Neon，分析 X 射线衍射结果，并把模型部署到材料实验室。</p><div class="sources"><a target="_blank" rel="noopener noreferrer" href="https://periodic.com/news/building-labs-that-learn">Periodic Neon<span aria-hidden="true">↗</span></a><a target="_blank" rel="noopener noreferrer" href="https://periodic.com/">实验室路线<span aria-hidden="true">↗</span></a></div></div>
+      <div class="metric"><span class="small">下一步看什么</span><p>固定实验次数后，每轮能发现多少个经独立复测成立的新结果？</p></div>
+    </article><article data-cat="N" data-cn="0" data-st="R" data-top="0" data-topic="9">
+      <div class="org"><div class="info"><span>Neo Lab</span><span class="stage R">研究披露</span></div>
+      <h3>Lila Sciences</h3><div class="person">Molly Gibson · Geoffrey von Maltzahn</div></div>
+      <div class="find"><h4>自主实验与实验设计</h4><p>AI NanoScientist 串联实验设计、机器人执行、测量和下一轮学习，提供了衡量自动化实验效率的案例。</p><div class="sources"><a target="_blank" rel="noopener noreferrer" href="https://www.lila.ai/news/building-the-ai-nanoscientist">实验报告<span aria-hidden="true">↗</span></a></div></div>
+      <div class="metric"><span class="small">下一步看什么</span><p>固定实验预算，系统与传统实验设计或贝叶斯优化相比，达到目标需要多少轮？</p></div>
+    </article><article data-cat="S" data-cn="0" data-st="R" data-top="0" data-topic="9">
+      <div class="org"><div class="info"><span>专项团队</span><span class="stage R">研究披露</span></div>
+      <h3>Isomorphic Labs</h3><div class="person">Demis Hassabis</div></div>
+      <div class="find"><h4>分子结构与属性预测</h4><p>IsoDDE 把结构、结合位点和亲和力预测纳入同一计算系统，提供了观察科学模型泛化的窗口。</p><div class="sources"><a target="_blank" rel="noopener noreferrer" href="https://www.isomorphiclabs.com/articles/the-isomorphic-labs-drug-design-engine-unlocks-a-new-frontier">IsoDDE 报告<span aria-hidden="true">↗</span></a></div></div>
+      <div class="metric"><span class="small">下一步看什么</span><p>按发布时间和结构相似度严格划分后，预测精度能否在前瞻盲测中保持？</p></div>
+    </article><article data-cat="N" data-cn="0" data-st="C" data-top="0" data-topic="9">
+      <div class="org"><div class="info"><span>Neo Lab</span><span class="stage C">公开代码</span></div>
+      <h3>Axiom Math</h3><div class="person">Carina Hong</div></div>
+      <div class="find"><h4>大规模数学形式化</h4><p>团队发布了将 Stacks Project 数学文献转成 Lean 形式化库的工作，可检查定义、依赖关系与机器验证结果。</p><div class="sources"><a target="_blank" rel="noopener noreferrer" href="https://axiommath.ai/research/the-stacks-project-formalized/">Lean 项目<span aria-hidden="true">↗</span></a></div></div>
+      <div class="metric"><span class="small">下一步看什么</span><p>形式化命题与原文的语义一致性如何审核？人工修订占多少？</p></div>
+    </article><article data-cat="N" data-cn="0" data-st="R" data-top="0" data-topic="9">
+      <div class="org"><div class="info"><span>Neo Lab</span><span class="stage R">研究披露</span></div>
+      <h3>Harmonic</h3><div class="person">Tudor Achim · Vlad Tenev</div></div>
+      <div class="find"><h4>形式证明搜索</h4><p>Aristotle 组合自然语言推理、Lean 证明搜索与专用几何求解器，适合研究可机器检验的反馈。</p><div class="sources"><a target="_blank" rel="noopener noreferrer" href="https://harmonic.fun/pdf/Aristotle_IMO_Level_Automated_Theorem_Proving.pdf">Aristotle 论文<span aria-hidden="true">↗</span></a></div></div>
+      <div class="metric"><span class="small">下一步看什么</span><p>固定总搜索预算后，从自然语言题目到通过形式检查的端到端比例是多少？</p></div>
+    </article><article data-cat="N" data-cn="0" data-st="V" data-top="0" data-topic="9">
+      <div class="org"><div class="info"><span>Neo Lab</span><span class="stage V">研究目标</span></div>
+      <h3>Prometheus</h3><div class="person">Jeff Bezos · Vik Bajaj</div></div>
+      <div class="find"><h4>工程设计与制造自动化</h4><p>Jeff Bezos 与 Vik Bajaj 联合创立的团队，提出自动化复杂物理系统的设计与制造。所引信息来自媒体报道。</p><div class="sources"><a target="_blank" rel="noopener noreferrer" href="https://techcrunch.com/2026/06/11/jeff-bezoss-prometheus-raises-12b-to-build-an-artificial-general-engineer-for-the-physical-world/">创立与方向<span aria-hidden="true">↗</span></a></div></div>
+      <div class="metric"><span class="small">下一步看什么</span><p>能否展示从需求、设计、仿真到实物测量的完整案例，并披露返工次数？</p></div>
+    </article></section></div>
+<footer><h2>资料与评测入口</h2><p>各条下方链接指向对应的模型卡、论文、代码、官方介绍或标明出处的报道。以下资料用于核对行业用语、部分创始成员及通用模型评测。不同评测的分数和不同任务的成功率不宜直接比较。</p><div class="sources"><a target="_blank" rel="noopener noreferrer" href="https://radical.vc/articles/the-rise-of-the-neolab/">Neo Lab 的行业用法<span aria-hidden="true">↗</span></a><a target="_blank" rel="noopener noreferrer" href="https://everyneo.com/neolabs/">创始成员索引<span aria-hidden="true">↗</span></a><a target="_blank" rel="noopener noreferrer" href="https://epoch.ai/benchmarks?tab=eci&amp;view=table">Epoch AI 综合评测<span aria-hidden="true">↗</span></a><a target="_blank" rel="noopener noreferrer" href="https://artificialanalysis.ai/changelog">Artificial Analysis 更新<span aria-hidden="true">↗</span></a></div><a class="back" href="#top">回到顶部 ↑</a></footer>
+</main>
+<script>(()=>{
+'use strict';
+const el=id=>document.getElementById(id);
+const rows=Array.from(document.querySelectorAll('article'));
+const sections=Array.from(document.querySelectorAll('section.topic'));
+const chips=Array.from(document.querySelectorAll('.chips button'));
+const topic=el('subject'),q=el('q');
+const txt=(node,css)=>node.querySelector(css)?.textContent.trim()||'';
+const topicName=node=>txt(node.closest('.topic'),'h2');
+const norm=s=>s.toLowerCase().normalize('NFKC').replace(/\s+/g,' ').trim();
+const keywords=rows.map(r=>norm([r.textContent,topicName(r),r.dataset.cn==='1'?'中国':''].join(' ')));
+let flag='all';
+const filters={all:()=>true,first:r=>r.dataset.top==='1',cn:r=>r.dataset.cn==='1',
+neo:r=>r.dataset.cat==='N',open:r=>['C','W'].includes(r.dataset.st),
+vision:r=>['6','8'].includes(r.dataset.topic)||['Google DeepMind','字节跳动 Seed','Meta Superintelligence Labs'].includes(txt(r,'h3')),
+early:r=>r.dataset.st==='V'};
+function show(){
+const words=norm(q.value).split(' ').filter(Boolean);
+let n=0;
+rows.forEach((r,i)=>{
+let visible=(!topic.value||r.dataset.topic===topic.value)&&filters[flag](r)&&words.every(w=>keywords[i].includes(w));
+r.hidden=!visible;if(visible)n++;
+});
+sections.forEach(s=>{const k=s.querySelectorAll('article:not([hidden])').length;s.hidden=!k;s.querySelector('.qt').textContent=k+' 家'});
+chips.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.flag===flag)));
+el('reset').disabled=flag==='all'&&!q.value&&!topic.value;
+el('count').textContent='显示 '+n+' / '+rows.length+' 家团队';
+el('csv').disabled=!n;el('empty').hidden=n!==0;
+}
+chips.forEach(b=>b.addEventListener('click',()=>{flag=b.dataset.flag;if(flag==='all'){q.value='';topic.value=''}show()}));
+q.addEventListener('input',show);topic.addEventListener('change',show);
+el('reset').addEventListener('click',()=>{q.value='';topic.value='';flag='all';show()});
+el('csv').addEventListener('click',()=>{
+let table=[['公司或实验室','方向','类别','优先关注','中国团队','部分创始成员','代表项目资料','研究重点','公开进展与解读','后续观察','来源 1','来源 2','来源 3','来源 4','整理日期']];
+rows.filter(r=>!r.hidden).forEach(r=>{
+const urls=Array.from(r.querySelectorAll('a'),a=>a.getAttribute('href'));while(urls.length<4)urls.push('');
+table.push([txt(r,'h3'),topicName(r),txt(r,'.info span'),r.dataset.top==='1'?'是':'否',r.dataset.cn==='1'?'是':'否',txt(r,'.person'),txt(r,'.stage'),txt(r,'h4'),txt(r,'.find p'),txt(r,'.metric p'),...urls,'2026-12-27'])
+});
+const data=table.map(row=>row.map(field=>'"'+field.replace(/"/g,'""')+'"').join(',')).join('\r\n');
+const uri=URL.createObjectURL(new Blob(['\ufeff',data],{type:'text/csv;charset=utf-8;'}));
+const link=document.createElement('a');link.href=uri;link.download='AI-Labs-2026-12-'+(table.length-1)+'.csv';
+document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(uri),2000)
+});
+show();document.querySelector('.tools').hidden=false;
+})();
+</script></body></html>
